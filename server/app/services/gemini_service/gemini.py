@@ -19,7 +19,7 @@ def generate_story(story: StoryRequest):
                 response_mime_type="application/json",
             ),
         )
-
+        
         story_data = json.loads(response.text)
         return story_data
 

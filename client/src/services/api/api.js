@@ -1,6 +1,6 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000"
 
-export async function createStory(data) {
+export async function createStory(data) {  
   try {
     const response = await fetch(`${API_URL}/create`, {
       method: "POST",
