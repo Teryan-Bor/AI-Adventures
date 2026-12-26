@@ -29,7 +29,7 @@ export const useBackground = (country, weatherType) => {
   useEffect(() => {
     const url = getBackgroundUrl(country, weatherType);
     const DEFAULT_BG = getBackgroundUrl("default", weatherType);
-
+    
     const img = new Image();
     img.onload = () => setBgUrl(url);
     img.onerror = () => setBgUrl(DEFAULT_BG);

@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     DB_POST: str
     @property
     def DB_URL_asyncpg(self) -> str:
-        return f"postgresql+asyncpg://{self.DB_USER}:{self.DB_PASSWORD}@localhost:{self.DB_POST}/{self.DB_NAME}"
+        return f"postgresql+asyncpg://{self.DB_USER}:{self.DB_PASSWORD}@postgres:{self.DB_POST}/{self.DB_NAME}"
     
 
     model_config = SettingsConfigDict(

@@ -35,12 +35,11 @@ services:
     build: ./server
     container_name: ai-adventures-server
     env_file: ./server/.env
-    environment:
-      REDIS_URL: redis://redis:6380
     ports:
       - "8000:8000"
     depends_on:
       - redis
+      - postgres
     restart: unless-stopped
 
   client:
@@ -48,6 +47,7 @@ services:
       context: ./client
       args:
         NEXT_PUBLIC_API_URL: http://localhost:8000
+        NEXT_PUBLIC_BACKGROUNDS_URL: "https://ai-adventures-assets.s3.eu-central-1.amazonaws.com/backgrounds"
     container_name: ai-adventures-client
     ports:
       - "3000:3000"
